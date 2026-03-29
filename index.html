@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSense AI — Climate Intelligence Platform</title>
+  <meta name="description" content="EcoSense AI uses machine learning to analyze climate change data, predict global temperatures, calculate carbon footprints, and assess extreme weather risks." />
+  <meta name="keywords" content="climate change, machine learning, AI, temperature prediction, carbon footprint, sustainability" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Animated Particles Background -->
+<div class="particles" id="particles"></div>
+
+<div class="app-wrapper">
+
+  <!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon glow-pulse">🌍</div>
+        <div>
+          <div class="logo-text">EcoSense AI</div>
+          <div class="logo-sub">CLIMATE INTELLIGENCE PLATFORM</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+
+      <div class="nav-item active" data-section="dashboard" id="nav-dashboard">
+        <span class="nav-icon">📊</span>
+        Dashboard
+      </div>
+
+      <div class="nav-section-label">ML Models</div>
+
+      <div class="nav-item" data-section="predictor" id="nav-predictor">
+        <span class="nav-icon">🤖</span>
+        Temperature Predictor
+      </div>
+
+      <div class="nav-item" data-section="calculator" id="nav-calculator">
+        <span class="nav-icon">🌱</span>
+        Carbon Calculator
+      </div>
+
+      <div class="nav-item" data-section="risk" id="nav-risk">
+        <span class="nav-icon">⚡</span>
+        Weather Risk Analyzer
+      </div>
+
+      <div class="nav-item" data-section="sentiment" id="nav-sentiment">
+        <span class="nav-icon">📰</span>
+        Sentiment Analysis
+      </div>
+
+      <div class="nav-section-label">Info</div>
+
+      <div class="nav-item" data-section="about" id="nav-about">
+        <span class="nav-icon">📖</span>
+        Methodology
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>EcoSense AI</strong> · College Project<br />
+      AI/ML for Climate Change &nbsp;🌿
+    </div>
+  </aside>
+
+  <!-- ══════════════════════ MAIN CONTENT ══════════════════ -->
+  <main class="main-content">
+
+    <!-- ─────────────────── DASHBOARD ─────────────────────── -->
+    <section id="section-dashboard" class="section active">
+
+      <div class="page-header">
+        <span class="badge">🌍 Live Climate Data</span>
+        <h2>Climate Change Dashboard</h2>
+        <p>Real-world climate indicators visualized using data from NASA GISS, NOAA, and the Global Carbon Project</p>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <span style="font-size:2rem">⚠️</span>
+              <h1 style="font-size:1.8rem">Planet Earth is Warming</h1>
+            </div>
+            <p style="font-size:1rem;max-width:560px;line-height:1.7">
+              Global average temperatures have risen by <strong style="color:#ff5252">+1.17°C</strong> above pre-industrial levels (2023). 
+              Without urgent action, we are on course to breach the <strong style="color:#ffb300">1.5°C Paris Agreement threshold</strong> within this decade.
+            </p>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="val" id="kpi-co2">—</div>
+                <div class="lbl">Atmospheric CO₂ (2023)</div>
+              </div>
+              <div class="hero-stat">
+                <div class="val" style="color:#00bcd4" id="kpi-sea">—</div>
+                <div class="lbl">Sea Level Rise Since 1993</div>
+              </div>
+              <div class="hero-stat">
+                <div class="val" style="color:#2979ff" id="kpi-ice">—</div>
+                <div class="lbl">Arctic Ice (Sep 2023)</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge-group">
+            <div class="temp-badge">
+              <div class="big-num" id="kpi-temp">—</div>
+              <div class="small-lbl">Global Warming (°C)<br/>vs. pre-industrial avg</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:10px 16px;text-align:center;font-size:0.75rem;color:var(--text-muted)">
+              📅 Data through 2023
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="card-icon icon-red">🌡️</span>
+              Global Temperature Anomaly (1880–2023)
+            </span>
+            <span class="chip chip-red">NASA GISS</span>
+          </div>
+          <div class="chart-wrap" style="height:240px">
+            <canvas id="temp-chart"></canvas>
+          </div>
+          <p style="font-size:0.75rem;margin-top:10px">Temperature deviation from 1951–1980 baseline. Red bars = warming above baseline, blue = cooling.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="card-icon icon-purple">📈</span>
+              Atmospheric CO₂ Concentration (1958–2023)
+            </span>
+            <span class="chip chip-teal">NOAA Mauna Loa</span>
+          </div>
+          <div class="chart-wrap" style="height:240px">
+            <canvas id="co2-chart"></canvas>
+          </div>
+          <p style="font-size:0.75rem;margin-top:10px">The Keeling Curve — the longest continuous record of CO₂ in Earth's atmosphere. From 315 → 421 ppm.</p>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="card-icon icon-teal">🌊</span>
+              Global Sea Level Rise (1993–2023)
+            </span>
+            <span class="chip chip-teal">NASA Altimetry</span>
+          </div>
+          <div class="chart-wrap" style="height:220px">
+            <canvas id="sea-chart"></canvas>
+          </div>
+          <p style="font-size:0.75rem;margin-top:10px">Cumulative sea level rise measured by satellite altimetry since 1993. Rate is accelerating.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="card-icon icon-blue">🧊</span>
+              Arctic Sea Ice September Minimum
+            </span>
+            <span class="chip chip-blue">NSIDC</span>
+          </div>
+          <div class="chart-wrap" style="height:220px">
+            <canvas id="arctic-chart"></canvas>
+          </div>
+          <p style="font-size:0.75rem;margin-top:10px">Arctic sea ice extent is declining ~13% per decade since satellite observations began.</p>
+        </div>
+      </div>
+
+      <!-- Charts Row 3 -->
+      <div class="grid-2-1" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="card-icon icon-amber">☀️</span>
+              Renewable Energy Share & Growth
+            </span>
+            <span class="chip chip-amber">IEA 2023</span>
+          </div>
+          <div class="chart-wrap" style="height:240px">
+            <canvas id="renew-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <span class="card-icon icon-red">🔥</span>
+              CO₂ Emissions by Region
+            </span>
+          </div>
+          <div class="chart-wrap" style="height:240px">
+            <canvas id="emit-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extreme Events -->
+      <div class="card" style="margin-bottom:24px">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="card-icon icon-amber">⚡</span>
+            Extreme Weather Events by Decade
+          </span>
+          <span class="chip chip-amber">CRED EM-DAT</span>
+        </div>
+        <div class="chart-wrap" style="height:240px">
+          <canvas id="extreme-chart"></canvas>
+        </div>
+        <p style="font-size:0.75rem;margin-top:10px">Frequency of recorded extreme weather events has more than doubled from the 1990s to the 2010s.</p>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────── TEMPERATURE PREDICTOR ─────────── -->
+    <section id="section-predictor" class="section">
+
+      <div class="page-header">
+        <span class="badge">🤖 ML Model</span>
+        <h2>Temperature Anomaly Predictor</h2>
+        <p>Polynomial Regression trained on 73 years of NASA GISS data — predict future warming under different CO₂ scenarios</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+
+        <!-- Controls -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚙️ Model Parameters</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🗓️ Target Prediction Year</label>
+            <div class="range-wrap">
+              <input type="range" id="pred-year" min="2024" max="2060" value="2040" step="1" />
+              <span class="range-val" id="pred-year-val">2040</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🏭 Projected Atmospheric CO₂ (ppm)</label>
+            <div class="range-wrap">
+              <input type="range" id="pred-co2" min="350" max="650" value="450" step="5" />
+              <span class="range-val" id="pred-co2-val">450 ppm</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border)">
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">CO₂ Scenario Guide</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary)">🟢 <strong>~421 ppm</strong> — Current levels (2023)</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary)">🟡 <strong>~450 ppm</strong> — 1.5°C pathway (Paris)</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary)">🟠 <strong>~550 ppm</strong> — 2°C pathway</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary)">🔴 <strong>~600–700 ppm</strong> — Business as usual (RCP8.5)</div>
+          </div>
+
+          <!-- Model Accuracy Metrics -->
+          <div class="accuracy-row" style="margin-top:20px">
+            <div class="accuracy-badge">
+              <div class="acc-val" id="pred-r2">—</div>
+              <div class="acc-lbl">R² Score</div>
+            </div>
+            <div class="accuracy-badge">
+              <div class="acc-val" style="color:#ffb300" id="pred-mse">—</div>
+              <div class="acc-lbl">MSE</div>
+            </div>
+            <div class="accuracy-badge">
+              <div class="acc-val" style="color:#ff5252" id="pred-co2effect">—</div>
+              <div class="acc-lbl">CO₂ Effect</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border)">
+            <div style="font-size:0.75rem;color:var(--text-muted)">
+              <strong>Algorithm:</strong> Degree-2 Polynomial Regression + CO₂ Climate Sensitivity correction<br />
+              <strong>Training data:</strong> NASA GISS 1950–2023 (74 data points)<br />
+              <strong>CO₂ model:</strong> Logarithmic sensitivity: ΔT = 1.8 × log₂(CO₂ / 421)
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div>
+          <div class="card" style="text-align:center;margin-bottom:20px">
+            <div class="pred-year" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-bottom:8px" id="pred-year-label">Predicted for 2040</div>
+            <div class="pred-temp" id="pred-temp-val" style="font-family:'Outfit',sans-serif;font-size:4.5rem;font-weight:800;background:linear-gradient(135deg,#ffb300,#ff5252);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">—</div>
+            <div style="color:var(--text-muted);font-size:0.9rem;margin-top:8px">Temperature Anomaly vs Pre-industrial</div>
+            <div style="margin-top:14px">
+              <span class="chip" id="pred-risk-chip">Loading…</span>
+            </div>
+            <div style="margin-top:16px;padding:12px;background:rgba(255,82,82,0.05);border:1px dashed rgba(255,82,82,0.2);border-radius:10px;font-size:0.8rem;color:var(--text-muted)">
+              🎯 Paris Agreement target: limit warming to <strong style="color:#ffb300">+1.5°C</strong> above pre-industrial baseline
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width prediction chart -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📈 Historical + ML Predicted Temperature Trajectory</span>
+          <span class="chip chip-red">Polynomial Regression Model</span>
+        </div>
+        <div class="chart-wrap" style="height:320px">
+          <canvas id="pred-chart"></canvas>
+        </div>
+        <p style="font-size:0.75rem;margin-top:10px;color:var(--text-muted)">
+          Blue line = historical NASA GISS records (1994–2023). Red dashed = ML model projection to 2060. Shaded band = ±0.15°C uncertainty envelope.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────── CARBON CALCULATOR ─────────────── -->
+    <section id="section-calculator" class="section">
+
+      <div class="page-header">
+        <span class="badge">🌱 ML Classifier</span>
+        <h2>Personal Carbon Footprint Calculator</h2>
+        <p>A weighted ML scoring model classifies your lifestyle emissions and generates AI-powered reduction recommendations</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+
+        <!-- Form -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">✏️ Your Lifestyle Inputs</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">✈️ Air Travel Frequency</label>
+            <select class="form-control" id="cf-flying">
+              <option value="none">None — I don't fly</option>
+              <option value="occasional">Occasional — 1-2 flights/year</option>
+              <option value="frequent" selected>Frequent — 3-6 flights/year</option>
+              <option value="veryFrequent">Very Frequent — 7+ flights/year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🚗 Personal Vehicle Usage</label>
+            <select class="form-control" id="cf-driving">
+              <option value="none">None — walk/cycle/public transit</option>
+              <option value="low">Low — under 5,000 km/year</option>
+              <option value="medium" selected>Medium — 5,000–15,000 km/year</option>
+              <option value="high">High — over 15,000 km/year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🥗 Diet Type</label>
+            <select class="form-control" id="cf-diet">
+              <option value="vegan">Vegan</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="flexitarian" selected>Flexitarian</option>
+              <option value="omnivore">Omnivore (occasional meat)</option>
+              <option value="highMeat">High meat consumption</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">⚡ Home Electricity Source</label>
+            <select class="form-control" id="cf-electricity">
+              <option value="renewable">100% Renewable energy</option>
+              <option value="mixed" selected>Mixed grid (partial renewable)</option>
+              <option value="coal">Mostly coal/gas-powered grid</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🛍️ Shopping & Consumption Habits</label>
+            <select class="form-control" id="cf-shopping">
+              <option value="minimal">Minimal — buy only essentials</option>
+              <option value="moderate" selected>Moderate — occasional non-essential purchases</option>
+              <option value="frequent">Frequent — regular new clothes, gadgets, etc.</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🏠 Home Heating System</label>
+            <select class="form-control" id="cf-heating">
+              <option value="heatPump">Electric heat pump (efficient)</option>
+              <option value="gas" selected>Natural gas central heating</option>
+              <option value="oil">Oil / diesel heating</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" id="calc-btn" style="width:100%;justify-content:center;margin-top:8px">
+            🧮 Calculate My Carbon Footprint
+          </button>
+        </div>
+
+        <!-- Result -->
+        <div>
+          <div class="card" id="calc-result" style="display:none">
+            <div class="card-title" style="margin-bottom:16px">📊 My Carbon Footprint</div>
+
+            <div style="text-align:center;padding:20px 0">
+              <div style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Annual Emissions</div>
+              <div id="calc-total" style="font-family:'Outfit',sans-serif;font-size:2.8rem;font-weight:800;line-height:1">—</div>
+              <div style="font-size:0.85rem;color:var(--text-muted);margin-top:6px" id="calc-vs-avg"></div>
+            </div>
+
+            <div style="display:flex;justify-content:center;gap:24px;margin-bottom:20px">
+              <div style="text-align:center">
+                <div style="font-size:0.75rem;color:var(--text-muted)">Category</div>
+                <div id="calc-category" style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800">—</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:0.75rem;color:var(--text-muted)">Percentile</div>
+                <div style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent-teal)">Top <span id="calc-pct">—</span>%</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:0.75rem;color:var(--text-muted)">Trees to offset</div>
+                <div style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent-green)"><span id="calc-trees">—</span> 🌳</div>
+              </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div style="margin-bottom:20px">
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">
+                <span>0 kg CO₂</span><span>Global Avg</span><span>15,000 kg</span>
+              </div>
+              <div class="risk-track" style="height:12px">
+                <div id="calc-bar-fill" class="risk-fill" style="width:0%;height:100%;border-radius:100px;transition:width 1.2s ease"></div>
+              </div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div style="font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">
+              🤖 AI Recommendations
+            </div>
+            <div id="calc-recs" class="rec-list"></div>
+          </div>
+
+          <div class="card" style="margin-top:20px">
+            <div class="card-title" style="margin-bottom:12px">ℹ️ How the Model Works</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7">
+              The calculator uses a <strong>weighted emission factor model</strong> — each lifestyle category has empirically derived CO₂ coefficients based on lifecycle analysis studies. 
+              The total is then passed to a <strong>threshold classifier</strong> that assigns Low / Average / High / Critical labels and generates contextual recommendations using rule-based inference.
+            </div>
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
+              <span class="chip chip-green">✅ Low: &lt; 3,000 kg</span>
+              <span class="chip chip-amber">⚠️ Average: 3,000–6,000 kg</span>
+              <span class="chip chip-red">🔴 High: 6,000–10,000 kg</span>
+              <span class="chip" style="background:rgba(255,23,68,0.1);color:#ff1744;border-color:rgba(255,23,68,0.2)">💀 Critical: &gt; 10,000 kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────── WEATHER RISK ──────────────────── -->
+    <section id="section-risk" class="section">
+
+      <div class="page-header">
+        <span class="badge">⚡ Hybrid ML Model</span>
+        <h2>Extreme Weather Risk Analyzer</h2>
+        <p>Rule-based + weighted ML hybrid assesses flood, drought, heatwave, and wildfire risk based on regional geographic and climate features</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+
+        <!-- Input Form -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🗺️ Regional Parameters</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🌍 Region / Country Type</label>
+            <select class="form-control" id="risk-region">
+              <option value="tropical">Tropical (South/SE Asia, Central Africa)</option>
+              <option value="arid">Arid / Semi-arid (Middle East, Sahel)</option>
+              <option value="temperate" selected>Temperate (Europe, East USA)</option>
+              <option value="polar">Polar / Sub-polar (Arctic regions)</option>
+              <option value="coastal">Low-lying Coastal (Bangladesh, Pacific Islands)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🌡️ Average Summer Temperature: <span id="risk-temp-val">30</span>°C</label>
+            <div class="range-wrap">
+              <input type="range" id="risk-temp" min="5" max="55" value="30" step="1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🌧️ Annual Rainfall: <span id="risk-rain-val">120</span> mm/month</label>
+            <div class="range-wrap">
+              <input type="range" id="risk-rain" min="0" max="400" value="120" step="5" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🌊 Distance from Coast: <span id="risk-coast-val">80</span> km</label>
+            <div class="range-wrap">
+              <input type="range" id="risk-coast" min="0" max="500" value="80" step="5" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">⛰️ Elevation: <span id="risk-elev-val">50</span> m above sea level</label>
+            <div class="range-wrap">
+              <input type="range" id="risk-elev" min="0" max="3000" value="50" step="10" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🌲 Forest Cover: <span id="risk-forest-val">30</span>%</label>
+            <div class="range-wrap">
+              <input type="range" id="risk-forest" min="0" max="100" value="30" step="1" />
+            </div>
+          </div>
+
+          <button class="btn btn-danger" id="risk-btn" style="width:100%;justify-content:center">
+            🔍 Analyze Climate Risks
+          </button>
+        </div>
+
+        <!-- Output -->
+        <div id="risk-result" style="display:none">
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header">
+              <span class="card-title">🎯 Risk Assessment Results</span>
+              <div>
+                <div style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800" id="risk-overall-val">—</div>
+                <div style="font-size:0.75rem;font-weight:700;margin-top:2px" id="risk-overall-label">—</div>
+              </div>
+            </div>
+
+            <div class="gauge-grid">
+              <!-- Flood -->
+              <div class="gauge-item">
+                <div id="gauge-flood" class="gauge-circle" style="background:conic-gradient(#8fa8bc 0deg, rgba(255,255,255,0.06) 0deg);transition:background 1s ease">
+                  <div style="position:absolute;text-align:center">
+                    <div class="gauge-score" style="font-size:1.1rem;font-weight:800">—</div>
+                    <div style="font-size:0.55rem;color:var(--text-muted)">SCORE</div>
+                  </div>
+                </div>
+                <div class="gauge-type">🌊 Flood</div>
+                <div class="gauge-label gauge-risk-label" style="font-size:0.7rem;font-weight:700">—</div>
+              </div>
+
+              <!-- Drought -->
+              <div class="gauge-item">
+                <div id="gauge-drought" class="gauge-circle" style="background:conic-gradient(#8fa8bc 0deg, rgba(255,255,255,0.06) 0deg);transition:background 1s ease">
+                  <div style="position:absolute;text-align:center">
+                    <div class="gauge-score" style="font-size:1.1rem;font-weight:800">—</div>
+                    <div style="font-size:0.55rem;color:var(--text-muted)">SCORE</div>
+                  </div>
+                </div>
+                <div class="gauge-type">🏜️ Drought</div>
+                <div class="gauge-label gauge-risk-label" style="font-size:0.7rem;font-weight:700">—</div>
+              </div>
+
+              <!-- Heatwave -->
+              <div class="gauge-item">
+                <div id="gauge-heat" class="gauge-circle" style="background:conic-gradient(#8fa8bc 0deg, rgba(255,255,255,0.06) 0deg);transition:background 1s ease">
+                  <div style="position:absolute;text-align:center">
+                    <div class="gauge-score" style="font-size:1.1rem;font-weight:800">—</div>
+                    <div style="font-size:0.55rem;color:var(--text-muted)">SCORE</div>
+                  </div>
+                </div>
+                <div class="gauge-type">🔥 Heatwave</div>
+                <div class="gauge-label gauge-risk-label" style="font-size:0.7rem;font-weight:700">—</div>
+              </div>
+
+              <!-- Wildfire -->
+              <div class="gauge-item" style="grid-column:2">
+                <div id="gauge-fire" class="gauge-circle" style="background:conic-gradient(#8fa8bc 0deg, rgba(255,255,255,0.06) 0deg);transition:background 1s ease">
+                  <div style="position:absolute;text-align:center">
+                    <div class="gauge-score" style="font-size:1.1rem;font-weight:800">—</div>
+                    <div style="font-size:0.55rem;color:var(--text-muted)">SCORE</div>
+                  </div>
+                </div>
+                <div class="gauge-type">🌲 Wildfire</div>
+                <div class="gauge-label gauge-risk-label" style="font-size:0.7rem;font-weight:700">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px">ℹ️ Model Explanation</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7">
+              The risk analyzer uses a <strong>feature-weighted rule engine</strong> — each geographic input is scored against empirically validated thresholds. 
+              Features include temperature, rainfall, proximity to coast, elevation, and forest cover. 
+              Multiple features are combined linearly with domain-specific weights, then classified using threshold boundaries.
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-green">0–20: LOW</span>
+              <span class="chip chip-teal">20–45: MODERATE</span>
+              <span class="chip chip-amber">45–70: HIGH</span>
+              <span class="chip chip-red">70–100: CRITICAL</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="risk-placeholder" class="card" style="text-align:center;padding:48px;color:var(--text-muted)">
+          <div style="font-size:3rem;margin-bottom:16px">🗺️</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:8px;color:var(--text-secondary)">Configure your region</div>
+          <div style="font-size:0.85rem">Set the parameters on the left and click "Analyze Climate Risks" to run the ML model</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────── SENTIMENT ANALYSIS ─────────────── -->
+    <section id="section-sentiment" class="section">
+
+      <div class="page-header">
+        <span class="badge">📰 NLP Model</span>
+        <h2>Climate News Sentiment Analysis</h2>
+        <p>Keyword-weighted NLP classifier analyzes climate news headlines to gauge media sentiment and urgency levels</p>
+      </div>
+
+      <!-- Summary Row -->
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="card">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Positive Coverage 🟢</div>
+          <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:8px;overflow:hidden">
+            <div id="sent-pos-bar" class="risk-fill" style="width:0%;height:100%;transition:width 1.5s ease"></div>
+          </div>
+          <span id="sent-pos-pct" style="font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;color:#00e676">—</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);margin-left:4px">of headlines</span>
+        </div>
+        <div class="card">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Negative Coverage 🔴</div>
+          <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:8px;overflow:hidden">
+            <div id="sent-neg-bar" class="risk-fill" style="width:0%;height:100%;transition:width 1.5s ease"></div>
+          </div>
+          <span id="sent-neg-pct" style="font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;color:#ff5252">—</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);margin-left:4px">of headlines</span>
+        </div>
+        <div class="card">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Neutral Coverage 🟡</div>
+          <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:8px;overflow:hidden">
+            <div id="sent-neu-bar" class="risk-fill" style="width:0%;height:100%;transition:width 1.5s ease"></div>
+          </div>
+          <span id="sent-neu-pct" style="font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;color:#ffb300">—</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);margin-left:4px">of headlines</span>
+        </div>
+      </div>
+
+      <div class="grid-2-1" style="align-items:start">
+
+        <!-- News Feed -->
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header">
+              <span class="card-title">📋 Analyzed Headlines</span>
+              <span class="chip chip-teal">12 articles</span>
+            </div>
+            <div id="news-feed" class="news-grid"></div>
+          </div>
+
+          <!-- Custom Analyzer -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🔬 Analyze Custom Text</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Paste any climate-related headline or paragraph:</label>
+              <textarea class="form-control" id="sent-custom-input" rows="4"
+                placeholder="e.g. Scientists warn that melting glaciers will cause catastrophic sea level rise..."
+                style="resize:vertical;min-height:80px"></textarea>
+            </div>
+            <button class="btn btn-primary" id="sent-analyze-btn">🧠 Analyze Sentiment</button>
+            <div id="sent-custom-result" style="display:none;margin-top:16px"></div>
+          </div>
+        </div>
+
+        <!-- Sentiment Pie -->
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header">
+              <span class="card-title">📊 Sentiment Distribution</span>
+            </div>
+            <div class="chart-wrap" style="height:240px">
+              <canvas id="sent-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px">🧠 NLP Algorithm</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7">
+              The classifier uses a <strong>lexicon-based approach</strong>:
+            </div>
+            <ul style="font-size:0.82rem;color:var(--text-secondary);line-height:1.9;margin-top:8px;padding-left:16px">
+              <li><strong>Positive keywords</strong>: renewable, breakthrough, solution… (26 terms)</li>
+              <li><strong>Negative keywords</strong>: crisis, flood, deforestation… (35 terms, weight ×1.3)</li>
+              <li><strong>Urgency markers</strong>: tipping point, irreversible… (10 terms)</li>
+            </ul>
+            <div style="margin-top:10px;font-size:0.82rem;color:var(--text-secondary)">
+              Compound score = (pos − 1.3×neg − 0.5×urgent) / normaliser
+            </div>
+            <div class="chip-group" style="margin-top:12px">
+              <span class="chip chip-green">+0.1 → Positive</span>
+              <span class="chip chip-amber">±0.1 → Neutral</span>
+              <span class="chip chip-red">−0.1 → Negative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────── METHODOLOGY / ABOUT ─────────────── -->
+    <section id="section-about" class="section">
+
+      <div class="page-header">
+        <span class="badge">📖 Project Overview</span>
+        <h2>Methodology & Documentation</h2>
+        <p>Technical documentation for EcoSense AI — algorithms, datasets, and SDG alignment</p>
+      </div>
+
+      <!-- SDG Banner -->
+      <div class="sdg-banner">
+        <div style="font-size:3rem">🌿</div>
+        <div>
+          <h3 style="margin-bottom:6px">UN Sustainable Development Goals Alignment</h3>
+          <p style="font-size:0.88rem">This project directly supports the following UN SDGs through the application of AI and data science to climate action:</p>
+          <div class="sdg-goals">
+            <div class="sdg-goal" style="background:linear-gradient(135deg,#27AE60,#229954)">SDG 13<br/>Climate</div>
+            <div class="sdg-goal" style="background:linear-gradient(135deg,#2E86C1,#1A5276)">SDG 14<br/>Oceans</div>
+            <div class="sdg-goal" style="background:linear-gradient(135deg,#117A65,#0E6655)">SDG 15<br/>Land</div>
+            <div class="sdg-goal" style="background:linear-gradient(135deg,#F39C12,#D68910)">SDG 7<br/>Energy</div>
+            <div class="sdg-goal" style="background:linear-gradient(135deg,#8E44AD,#6C3483)">SDG 9<br/>Innovation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ML Algorithms -->
+      <h3 style="margin-bottom:20px">🤖 Machine Learning Algorithms Used</h3>
+      <div class="algo-grid" style="margin-bottom:32px">
+        <div class="algo-card">
+          <div class="algo-icon">📈</div>
+          <div class="algo-name">Polynomial Regression</div>
+          <div class="algo-desc">Degree-2 polynomial regression trained on 74 years of NASA GISS temperature data. Uses normal equations (XᵀX)⁻¹ Xᵀy for coefficient estimation with numerical normalization for stability.</div>
+          <div class="algo-tag"><span class="chip chip-blue">Supervised Learning</span></div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-icon">🌱</div>
+          <div class="algo-name">Weighted Scoring Classifier</div>
+          <div class="algo-desc">Multi-feature lifecycle emission model assigning empirically derived CO₂ weights per lifestyle category. Threshold-based classification into Low/Average/High/Critical bands. Similar to Naive Bayes in structure.</div>
+          <div class="algo-tag"><span class="chip chip-green">Classification</span></div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-icon">⚡</div>
+          <div class="algo-name">Rule-Based ML Hybrid</div>
+          <div class="algo-desc">Multi-feature risk engine combining domain-expert rules with weighted feature scoring. Each climate hazard (flood, drought, heatwave, wildfire) is scored independently across 5 geographic/climate features.</div>
+          <div class="algo-tag"><span class="chip chip-amber">Expert System</span></div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-icon">📰</div>
+          <div class="algo-name">Lexicon-Based NLP</div>
+          <div class="algo-desc">Keyword-weighted sentiment classifier using curated positive/negative/urgency lexicons. Produces compound sentiment scores with asymmetric negative weighting (×1.3) to account for negativity bias in climate reporting.</div>
+          <div class="algo-tag"><span class="chip chip-purple">NLP</span></div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-icon">🔭</div>
+          <div class="algo-name">Climate Sensitivity Model</div>
+          <div class="algo-desc">Physics-informed CO₂ adjustment using the logarithmic climate sensitivity equation: ΔT = 1.8 × log₂(CO₂/CO₂_ref). Based on IPCC AR6 central ECS estimate of ~3°C per CO₂ doubling.</div>
+          <div class="algo-tag"><span class="chip chip-teal">Physics-ML Hybrid</span></div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-icon">📐</div>
+          <div class="algo-name">Linear Regression Baseline</div>
+          <div class="algo-desc">Ordinary Least Squares (OLS) linear regression used as a baseline and fallback model. Computes slope, intercept, R² score, and MSE using closed-form solutions — no iterative optimization needed.</div>
+          <div class="algo-tag"><span class="chip chip-blue">Regression</span></div>
+        </div>
+      </div>
+
+      <!-- Datasets -->
+      <h3 style="margin-bottom:20px">📂 Data Sources</h3>
+      <div class="card" style="margin-bottom:28px">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Source</th>
+              <th>Time Range</th>
+              <th>Used For</th>
+              <th>Records</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GISTEMP v4</td>
+              <td>NASA GISS</td>
+              <td>1880–2023</td>
+              <td>Temperature Predictor, Dashboard</td>
+              <td><span class="badge chip-teal chip">144 annual</span></td>
+            </tr>
+            <tr>
+              <td>Mauna Loa CO₂</td>
+              <td>NOAA / Scripps</td>
+              <td>1958–2023</td>
+              <td>CO₂ Chart, Predictor Calibration</td>
+              <td><span class="badge chip-blue chip">34 data pts</span></td>
+            </tr>
+            <tr>
+              <td>Satellite Altimetry</td>
+              <td>NASA TOPEX/Jason</td>
+              <td>1993–2023</td>
+              <td>Sea Level Rise Dashboard</td>
+              <td><span class="badge chip-teal chip">31 annual</span></td>
+            </tr>
+            <tr>
+              <td>Sea Ice Index</td>
+              <td>NSIDC</td>
+              <td>1980–2023</td>
+              <td>Arctic Ice Dashboard</td>
+              <td><span class="badge chip-blue chip">19 data pts</span></td>
+            </tr>
+            <tr>
+              <td>Global Carbon Budget</td>
+              <td>Global Carbon Project</td>
+              <td>2023 report</td>
+              <td>Emissions by Region</td>
+              <td><span class="badge chip-amber chip">7 regions</span></td>
+            </tr>
+            <tr>
+              <td>World Energy Outlook</td>
+              <td>IEA 2023</td>
+              <td>2010–2023</td>
+              <td>Renewable Energy Chart</td>
+              <td><span class="badge chip-green chip">14 annual</span></td>
+            </tr>
+            <tr>
+              <td>EM-DAT Database</td>
+              <td>CRED</td>
+              <td>1990–2020</td>
+              <td>Extreme Events Chart</td>
+              <td><span class="badge chip-red chip">3 decades</span></td>
+            </tr>
+            <tr>
+              <td>Lifecycle Emission Factors</td>
+              <td>IPCC / IEA / EPA</td>
+              <td>2020–2023</td>
+              <td>Carbon Footprint Model</td>
+              <td><span class="badge chip-green chip">6 categories</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Project Info -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">🏗️ System Architecture</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:1.2rem">📄</span>
+              <div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary)">index.html</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">App structure, all UI sections, semantic HTML5</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:1.2rem">🎨</span>
+              <div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary)">css/styles.css</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">Full design system — dark mode, glassmorphism, animations</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:1.2rem">🗃️</span>
+              <div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary)">js/data.js</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">Embedded real-world climate datasets (NASA, NOAA, GCP, IEA)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:1.2rem">🤖</span>
+              <div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary)">js/ml.js</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">All ML algorithms: regression, classification, NLP, risk model</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:1.2rem">📊</span>
+              <div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary)">js/charts.js</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">9 Chart.js visualizations with animations and interactivity</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:1.2rem">⚙️</span>
+              <div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary)">js/app.js</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">App controller — navigation, events, chart rendering pipeline</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">🎓 Project Summary</div>
+          <div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.8">
+            <p style="margin-bottom:12px">
+              <strong style="color:var(--text-primary)">EcoSense AI</strong> is a comprehensive browser-based AI/ML platform 
+              applying data science to climate change — one of the most pressing global challenges of our time.
+            </p>
+            <p style="margin-bottom:12px">
+              The project implements <strong>4 distinct ML models</strong> from scratch in pure JavaScript — 
+              no external ML libraries used. All algorithms are mathematically grounded and documented.
+            </p>
+            <p style="margin-bottom:16px">
+              Data is sourced from world-leading organizations including <strong>NASA, NOAA, IPCC, IEA, and the Global Carbon Project</strong> — ensuring scientific credibility.
+            </p>
+          </div>
+          <div class="chip-group">
+            <span class="chip chip-green">🚫 No backend required</span>
+            <span class="chip chip-blue">📦 Pure JS ML</span>
+            <span class="chip chip-teal">🌍 Real datasets</span>
+            <span class="chip chip-amber">📱 Responsive</span>
+            <span class="chip chip-purple">🎨 Premium UI</span>
+          </div>
+
+          <div style="margin-top:20px;padding:16px;background:rgba(0,230,118,0.05);border:1px solid rgba(0,230,118,0.15);border-radius:10px">
+            <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent-green);margin-bottom:6px">Tech Stack</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary)">
+              HTML5 · CSS3 (Vanilla) · JavaScript (ES6+) · Chart.js 4.4 · Google Fonts · No frameworks
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- JavaScript Modules (order matters) -->
+<script src="js/data.js"></script>
+<script src="js/ml.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
